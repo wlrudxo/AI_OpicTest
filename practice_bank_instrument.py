@@ -1,11 +1,11 @@
 """Original practice sets for the instrument/gym/yoga survey combination.
 
-No particular instrument, employment, or regular exercise schedule is assumed.
+No particular instrument or employment is assumed.
 These are practice questions, not official or recalled exam questions.
 """
 from practice_bank import block, assemble_questions
 
-BANK_VERSION = 'instrument-v3'
+BANK_VERSION = 'instrument-v4'
 REQUIRED_TOPICS = frozenset({
     'yoga', 'shows', 'concerts', 'park', 'instrument', 'jogging',
     'walking', 'gym', 'vacation', 'travel', 'travel_abroad',
@@ -14,262 +14,262 @@ REQUIRED_TOPICS = frozenset({
 SETS = [
     [
         block('instrument', '악기 연주', 'survey', """
-T02|Tell me about the musical instrument you play or used to play. What does it look like? What do you like about it?
-T03|When do you usually play your instrument? Where do you play? What do you practice?
-T07|Tell me about a time you felt proud of something you played. What were you playing? Why was it special?
-"""),
-        block('yoga', '요가', 'survey', """
-T02|Tell me about the place where you do yoga. What does it look like? Why do you like doing yoga there?
-T05|Tell me about the last time you did yoga. Where were you? What poses did you do?
-T09|How has your yoga practice changed since you first started? What was hard at the beginning? What is different now?
+T02|You indicated in the survey that you play a musical instrument. What instrument do you play? What does it look like, and what does it sound like? Describe it in as much detail as possible.
+T03|Tell me about your practice routine. When and where do you usually play your instrument? How long do you practice, and what do you usually play? Give me as many details as you can.
+T06|How did you first become interested in playing an instrument? Who taught you, and what was difficult at the beginning? Tell me how you learned to play it in detail.
 """),
         block('home', '집', 'common', """
-T02|Tell me about the home you live in now. What does it look like? Where do you spend the most time?
-T03|What do you usually do when you get home in the evening? Tell me about your routine.
-T08|Have you ever had something in your home break or stop working? What was the problem? How did you fix it?
+T02|Tell me about your home. How many rooms are there, and what does each room look like? Which room is your favorite? Describe your home in as much detail as possible.
+T03|Tell me about the things you do at home on a typical day. What do you do in the morning and in the evening? Who does the housework? Describe your routine in detail.
+T08|Tell me about a problem you once had at home. For example, something broke or stopped working. What exactly happened, and how did you solve it? Tell me the whole story from beginning to end.
+"""),
+        block('yoga', '요가', 'survey', """
+T02|You indicated in the survey that you do yoga. Where do you usually do yoga? What does the place look like, and what do you need there? Describe it in as much detail as possible.
+T09|How has your yoga practice changed since you first started? What was difficult for you at the beginning, and what can you do now? Explain the changes in detail.
+T07|Tell me about a memorable experience you had while doing yoga. Maybe something funny or unexpected happened. When was it, and what exactly happened? Tell me the whole story from beginning to end.
 """),
         block('concerts', '콘서트 예매', 'survey', """
-T11|You and a friend want to go to a concert. Call the ticket office and ask three or four questions before you buy tickets.
-T12|You bought two concert tickets, but your friend just found out they can't get there before the concert starts. Call your friend, explain the situation, and give two ways to handle it.
-T08|That's the end of the role-play. Have you ever had to change plans with someone for an event? Why did the plans change? What happened after that?
+T11|I'd like to give you a situation and ask you to act it out. You and a friend want to go to a concert next month. Call the ticket office and ask three or four questions about the concert and the tickets.
+T12|I'm sorry, but there is a problem I need you to resolve. You bought two concert tickets, but your friend just told you that they cannot go on that day. Call the ticket office, explain the situation, and offer two or three alternatives.
+T08|That's the end of the situation. Have you ever had to change your plans because of someone else? What were the plans, and what did you do about it? Tell me the story from beginning to end.
 """),
-        block('park', '공원 이용', 'survey', """
-T10|Compare two parks you know. How are they alike, and how are they different? What do you do at each park?
-T13|How do people use parks these days? Tell me about a change you have noticed in your area.
+        block('free_time', '여가 생활', 'common', """
+T09|Let's talk about free time. What do people in your country do in their free time these days? How is that different from what people did when you were growing up? Explain the changes in detail.
+T13|What issues do people in your country talk about when it comes to free time? For example, some people say they are too busy to rest. Tell me about one issue and explain why people care about it.
 """),
     ],
     [
+        block('weather', '날씨', 'common', """
+T02|Tell me about the weather in your country. How many seasons are there, and what is each season like? Describe the weather in as much detail as possible.
+T09|How has the weather in your country changed over the years? What was the weather like when you were a child, and what is it like now? Explain the differences in detail.
+T08|Tell me about a time when the weather caused a problem for you. When was it, and what was the weather like? What did you do about it? Tell me everything that happened from beginning to end.
+"""),
         block('gym', '헬스', 'survey', """
-T02|Tell me about a gym you have been to or know about. What equipment does it have? What do you find useful there?
-T04|When you decide to work out, how do you get ready? What do you do from start to finish? It's fine if you only work out once in a while.
-T08|Has anything ever stopped you from working out as planned? What happened? What did you do instead?
+T02|You indicated in the survey that you go to a gym. Tell me about the gym you go to. Where is it, and what kind of equipment does it have? Describe it in as much detail as possible.
+T04|Tell me what you do when you work out at the gym. What do you do first, and what do you do after that? Describe your workout step by step from start to finish.
+T06|Tell me about the first time you went to a gym. Why did you decide to go, and who helped you? What do you remember about that day? Give me as many details as you can.
 """),
         block('travel', '국내 여행', 'survey', """
-T02|Tell me about a place in your country that is good for a short trip. What is the area like? Why do you like it?
-T04|How do you get ready for a trip in your country? How do you choose where to stay? What do you bring?
-T07|Tell me about a memorable moment from a trip in your country. Where were you? What happened?
-"""),
-        block('weather', '날씨', 'common', """
-T02|What is the weather like in your area at this time of year? How does it affect people's daily lives?
-T09|What did you do on rainy days when you were a child? What do you do now? What has changed?
-T05|Tell me about a recent day when the weather surprised you. What did you expect? What was it actually like?
+T02|You indicated in the survey that you take trips within your country. Tell me about one place you like to travel to. What is the scenery like, and what can people do there? Describe it in as much detail as possible.
+T04|Tell me how you prepare for a trip. How do you choose where to stay, and what do you pack? Describe the steps you take before you leave in order.
+T07|Tell me about a memorable trip you took in your country. Where did you go, and who went with you? What happened there? Tell me the whole story from beginning to end.
 """),
         block('instrument', '악기 대여', 'survey', """
-T11|You want to try a new instrument before buying one. Call a music store that rents instruments and ask three or four questions about renting one for a week.
-T12|You rented the instrument, but when you get home, you find that an important part is missing. Call the store, explain the problem, and give two ways to solve it.
-T08|That's the end of the role-play. Have you ever received something that was missing a part or was not what you expected? How did you find out? What did you do?
+T11|I'd like to give you a situation and ask you to act it out. You want to try a new instrument before you buy one. Call a music store that rents instruments and ask three or four questions about renting one.
+T12|I'm sorry, but there is a problem I need you to resolve. You rented an instrument, but when you got home, you found that an important part was missing. Call the store, explain the problem, and offer two or three alternatives.
+T08|That's the end of the situation. Have you ever bought or rented something that had a problem? What was wrong with it, and how did you deal with it? Tell me the story from beginning to end.
 """),
-        block('yoga', '요가 배우는 방식', 'survey', """
-T09|How are yoga classes today different from the past? How did people learn yoga before? How do they learn it now?
-T14|Some people say yoga is more about the mind than the body. What do you think? Why?
+        block('health', '건강', 'common', """
+T09|Let's talk about health. What do people in your country do to stay healthy these days? How is that different from what people did in the past? Compare the two in detail.
+T13|What health issues do people in your country talk about these days? Choose one issue. Explain what causes it, how it affects people, and what people are doing about it.
 """),
     ],
     [
         block('shows', '공연', 'survey', """
-T02|Tell me about a live show you would recommend to a friend. What kind of show is it? What happens on stage?
-T03|What do you usually do when you go to see a show? How do you get ready? What do you do after the show?
-T07|Tell me about a memorable moment at a live show you saw. What was happening on stage? How did the audience react?
+T02|You indicated in the survey that you enjoy watching performances. What kinds of performances do you like to see? Tell me about a theater you have been to and describe what it looks like in as much detail as possible.
+T03|Tell me what you usually do when you go to see a performance. How do you get your tickets, and who do you go with? What do you do before and after the show? Tell me in detail.
+T07|Tell me about the most memorable performance you have ever seen. When and where was it? What happened on stage, and how did the audience react? Tell me everything from beginning to end.
 """),
         block('walking', '걷기', 'survey', """
-T02|Tell me about a place where you like to go for a walk. What can you see there? Why do you like it?
-T05|Tell me about the last time you went for a walk. Why did you go? What did you see along the way?
-T09|How are your walks now different from a few years ago? Where did you walk back then? Who did you walk with?
+T02|You indicated in the survey that you like to take walks. Where do you usually walk? Describe the place and the things you see along the way in as much detail as possible.
+T03|Tell me about your walking routine. When and how often do you take walks? Who do you walk with, and what do you do while you walk? Give me as many details as you can.
+T05|Tell me about the last time you took a walk. When was it, and where did you go? What did you see or do along the way? Describe that walk from beginning to end.
 """),
         block('transport', '교통', 'common', """
-T03|How do you usually get around when you have several places to go in one day? How do you choose what to take?
-T10|Compare two kinds of transportation you have used. How are they different? When do you use each one?
-T08|Have you ever taken the wrong bus or train? How did you notice? How did you get to where you were going?
+T02|Tell me about public transportation in your city. What kinds of transportation do people use the most? What are the buses and subways like? Describe them in as much detail as possible.
+T10|Compare two kinds of transportation you often use, such as the bus and the subway. How are they different in speed, cost, and comfort? Explain which one you use more and why.
+T08|Tell me about a time you had a problem while using public transportation. Maybe you took the wrong bus or missed a train. What happened, and how did you solve it? Tell me the whole story.
 """),
-        block('travel', '여행 숙소', 'survey', """
-T11|You are planning to stay at a guesthouse for a weekend trip in your country. Call the owner and ask three or four questions before you make a reservation.
-T12|You booked a room, but your train is delayed and you will arrive after check-in time. Call the owner, explain the problem, and give two ways to handle your arrival.
-T08|That's the end of the role-play. Have you ever arrived somewhere much later than planned? Why were you late? How did it turn out?
+        block('travel', '호텔 예약', 'survey', """
+T11|I'd like to give you a situation and ask you to act it out. You are planning a weekend trip and want to stay at a hotel. Call the hotel and ask three or four questions before you make a reservation.
+T12|I'm sorry, but there is a problem I need you to resolve. You arrived at the hotel, but the room is very different from the one you reserved. Talk to the person at the front desk, explain the problem, and offer two or three alternatives.
+T08|That's the end of the situation. Have you ever had a problem at a hotel or another place where you stayed? What was the problem, and how was it solved? Tell me everything in detail.
 """),
-        block('instrument', '악기 연습 방식', 'survey', """
-T10|Compare practicing an instrument alone and practicing with other people. How are they different? What can you learn from each?
-T14|Some people learn an instrument from online videos, and others take lessons from a teacher. What are the good and bad points of each way?
+        block('music', '음악', 'common', """
+T10|Let's talk about music. What kinds of music do young people in your country listen to? How is it different from the music older people enjoy? Compare the two in detail.
+T13|How has the way people listen to music changed in your country? For example, many people now use their phones instead of CDs. Tell me about one change and explain how it affects people.
 """),
     ],
     [
         block('concerts', '콘서트', 'survey', """
-T02|Tell me about a concert hall or venue you have been to. What does it look like inside? Where do you like to sit or stand?
-T06|How did you first become interested in concerts? Was there a person or a singer who got you into it?
-T08|Have you ever had a problem at a concert or a crowded event? What went wrong? How did you deal with it?
+T02|You indicated in the survey that you go to concerts. What kinds of concerts do you like to go to? Tell me about a singer or a band you like and explain what you like about their music in detail.
+T06|How did you first become interested in concerts? Was there a person or a singer who made you want to go? How has your interest changed since then? Tell me about it in detail.
+T07|Tell me about the most memorable concert you have been to. Who performed, and where was it? What happened during the concert? Tell me the whole story from beginning to end.
+"""),
+        block('shopping', '쇼핑', 'common', """
+T02|Tell me about a store or a shopping center you often go to. Where is it, and what does it sell? Describe what it looks like in as much detail as possible.
+T03|Tell me about your shopping habits. When and how often do you go shopping? What do you usually buy, and who do you go with? Give me as many details as you can.
+T08|Tell me about a time you had a problem with something you bought. What was wrong with it, and what did you do about it? Tell me the whole story from beginning to end.
 """),
         block('vacation', '집에서 보내는 휴가', 'survey', """
-T03|How do you spend a vacation day at home when you have no plans? What do you do in the morning, afternoon, and evening?
-T05|Tell me about the last time you had a few days off at home. What did you plan to do? What did you actually do?
-T09|How are your vacations at home now different from when you were younger? What did you do back then?
+T02|You indicated in the survey that you stay at home during your vacations. Tell me about the things you like to do at home when you have time off. Why do you enjoy them? Give me as many details as possible.
+T05|Tell me about your last vacation at home. What did you do on each day, and who did you see? Describe it from the first day to the last in detail.
+T09|How are your vacations at home now different from the ones you had when you were younger? What did you do back then, and what do you do now? Explain the differences in detail.
 """),
-        block('shopping', '생활용품 구매', 'common', """
-T02|Tell me about a store where you buy things for your home. What does it sell? Why do you go there?
-T04|How do you choose what to buy when there are many similar products? What do you check first?
-T08|Have you ever bought something that was not as good as you expected? What was wrong with it? What did you do?
+        block('gym', '헬스장 등록', 'survey', """
+T11|I'd like to give you a situation and ask you to act it out. You want to join a new gym near your home. Call the gym and ask three or four questions about the membership and the facilities.
+T12|I'm sorry, but there is a problem I need you to resolve. You paid for a one-month membership, but the gym says it will be closed for repairs for two weeks. Call the manager, explain the problem, and offer two or three alternatives.
+T08|That's the end of the situation. Have you ever paid for a service that you could not use as you expected? What happened, and how did you deal with it? Tell me the story in as much detail as possible.
 """),
-        block('gym', '헬스장 이용', 'survey', """
-T11|You want to try a nearby gym before signing up for a long membership. Call the gym and ask three or four questions about a one-day pass or a short-term pass.
-T12|You bought a one-month pass, but the gym says it will close for repairs for most of that month. Call the manager, explain the problem, and give two ways to solve it.
-T08|That's the end of the role-play. Have you ever gone somewhere and found it unexpectedly closed? What did you need to do there? What did you do instead?
-"""),
-        block('travel_abroad', '해외여행 준비', 'survey', """
-T09|How is getting ready for a trip abroad different from the past? How did people find information back then? How about now?
-T13|Which countries are popular with travelers from your country these days? Why do people go there? How has this changed?
+        block('travel_abroad', '해외여행 변화', 'survey', """
+T09|Let's talk about traveling abroad. How has overseas travel changed in your country over the years? Compare how people traveled abroad in the past with how they travel today.
+T13|What concerns do people in your country have about traveling abroad these days? For example, some people worry about prices or safety. Tell me about one concern and explain why it matters.
 """),
     ],
     [
-        block('park', '공원', 'survey', """
-T02|Tell me about your favorite spot in a park you go to. What is around it? Why do you like to spend time there?
-T05|Tell me about the last time you went to a park. Who did you go with? What did you do there?
-T07|Tell me about an interesting person or animal you met at a park. What happened? Why do you remember it?
-"""),
-        block('instrument', '악기와 첫 경험', 'survey', """
-T02|Tell me about the place where you play or used to play your instrument. What is in that room? Is it a good place to practice?
-T06|Tell me about the first time you tried to play an instrument. Why did you try it? Who helped you?
-T08|Has anything ever stopped you from practicing your instrument? What happened? When were you able to play again?
-"""),
         block('appointments', '약속', 'common', """
-T03|How do you usually make plans to meet a friend? How do you decide on a time and place?
-T05|Tell me about a recent time you met up with someone. Why did you meet? How did it go?
-T08|Have you and a friend ever mixed up the time or place of a meeting? How did you find out? What did you do?
+T03|Tell me about the appointments you usually make. Who do you make plans with, and where do you usually meet? Explain how you decide on the time and place in detail.
+T05|Tell me about the last time you met someone you had made plans with. Who was it, and where did you meet? Describe what you did together from beginning to end.
+T08|Tell me about a time you had to cancel or change an appointment. What was the reason, and how did the other person react? Tell me the whole story from beginning to end.
 """),
-        block('yoga', '요가 수업 예약', 'survey', """
-T11|You want to try a yoga class at a new studio near your home. Call the studio and ask three or four questions about the classes.
-T12|You booked a trial class, but you just found out you have an important appointment at the same time. Call the studio, explain the situation, and give two ways to solve the problem.
-T08|That's the end of the role-play. Have you ever had to cancel or change a class or lesson you signed up for? Why? What did you do?
+        block('park', '공원', 'survey', """
+T02|You indicated in the survey that you go to parks. Tell me about a park you often visit. Where is it, and what can you see there? Describe it in as much detail as possible.
+T05|Tell me about the last time you went to a park. When was it, and who did you go with? Describe everything you did there from the moment you arrived until you left.
+T07|Tell me about a memorable experience you had at a park. Maybe something surprising or interesting happened. When was it, and who were you with? Tell me the whole story from beginning to end.
 """),
-        block('gym', '운동 장소', 'survey', """
-T10|Compare working out at home and working out at a gym. How are they different? Which is better for you?
-T13|What kinds of exercise have become popular among people around you these days? Why do you think people like them?
+        block('instrument', '악기 연주', 'survey', """
+T02|You indicated in the survey that you play a musical instrument. Tell me about the place where you usually play it. What does the room look like, and what is in it? Describe it in as much detail as possible.
+T05|Tell me about the last time you played your instrument. When and where was it? What did you play, and how did it go? Describe it from beginning to end.
+T08|Tell me about a time you had difficulty with your instrument. Maybe it was broken, or a piece of music was too hard to play. What happened, and how did you deal with it? Tell me everything.
+"""),
+        block('yoga', '요가 수업', 'survey', """
+T11|I'd like to give you a situation and ask you to act it out. You want to take a yoga class at a new studio near your home. Call the studio and ask three or four questions about the classes.
+T12|I'm sorry, but there is a problem I need you to resolve. You signed up for a yoga class, but you just found out that you have a family event at the same time. Call the studio, explain your situation, and offer two or three alternatives.
+T08|That's the end of the situation. Have you ever had to miss or reschedule a class or a lesson? What was the reason, and what did you do about it? Tell me the story in detail.
+"""),
+        block('internet', '인터넷', 'common', """
+T09|Let's talk about the internet. What do people in your country use the internet for these days? How is that different from the way people used it when you were a child? Explain the changes in detail.
+T14|Some people worry that people spend too much time on their phones and the internet. What do people in your country say about this issue? Tell me what you think and give reasons for your opinion.
 """),
     ],
     [
         block('travel_abroad', '해외여행', 'survey', """
-T02|Tell me about a city you visited in another country. What were the streets like? What place do you remember most?
-T04|What do you do on your first day in another country? How do you get to your hotel? What do you check?
-T08|Have you ever had a problem or a misunderstanding during a trip abroad? What happened? How did you handle it?
+T02|You indicated in the survey that you travel abroad. Tell me about a foreign country or city you have been to. What were the streets and buildings like? What were the people like? Describe it in as much detail as possible.
+T04|Tell me what you usually do when you arrive in another country. How do you get from the airport to your hotel, and what do you do on the first day? Describe it step by step.
+T08|Tell me about a time you had a problem during a trip abroad. Maybe you lost something, or there was a misunderstanding. What happened, and how did you deal with it? Tell me the whole story from beginning to end.
 """),
         block('jogging', '조깅', 'survey', """
-T02|Tell me about a place where you have jogged or where people in your area go jogging. What is the path like?
-T03|When you go jogging, what do you do before, during, and after? It's okay if you only jog once in a while.
-T07|Tell me about a time jogging or exercising outside that you remember well. Where were you? What happened?
+T02|You indicated in the survey that you go jogging. Tell me about the place where you usually jog. What is the path like, and what is around it? Describe it in as much detail as possible.
+T03|Tell me about your jogging routine. When and how often do you jog, and how far do you go? What do you wear, and what do you bring? Give me as many details as you can.
+T07|Tell me about a memorable experience you had while jogging. When and where was it? What happened, and why do you still remember it? Tell me the whole story from beginning to end.
 """),
         block('technology', '생활 속 기기', 'common', """
-T02|Tell me about a device that makes your life easier. What does it do? How do you use it?
-T09|How did you use that kind of device a few years ago? How do you use it now? What has changed?
-T08|Has your phone or another device ever died or stopped working at a bad time? What were you doing? What did you do without it?
+T02|Tell me about a piece of technology you use every day, such as a phone or a computer. What does it look like, and what do you use it for? Describe it in as much detail as possible.
+T09|Think about the technology you used when you were a child. What was it like, and what could you do with it? Compare it with the technology you use now and explain the biggest differences.
+T08|Tell me about a time a device stopped working when you really needed it. What were you doing at that time, and how did you solve the problem? Tell me everything from beginning to end.
 """),
-        block('shows', '공연 일정 변경', 'survey', """
-T11|A theater near you has several shows next month. Call the box office and ask three or four questions to choose a show to see with a friend.
-T12|You and your friend booked a show, but it has been canceled. The theater offers a refund or tickets for another show. Call your friend, explain what happened, and talk about the two choices.
-T08|That's the end of the role-play. Has something you were looking forward to ever been canceled? What had you planned? What did you do instead?
+        block('shows', '공연 예매', 'survey', """
+T11|I'd like to give you a situation and ask you to act it out. A theater near your home has several performances next month. Call the box office and ask three or four questions to choose one to see with a friend.
+T12|I'm sorry, but there is a problem I need you to resolve. You booked the tickets, but the theater says the performance has been canceled. Call your friend, explain what happened, and suggest two or three alternatives.
+T08|That's the end of the situation. Has an event you were looking forward to ever been canceled? What was it, and what did you do instead? Tell me the story from beginning to end.
 """),
-        block('vacation', '휴가 방식', 'survey', """
-T10|Compare spending a vacation at home and taking a short trip. How do you get ready for each? What is good or bad about each one?
-T13|How do people in your country spend their days off these days? How is it different from before? Why?
+        block('housing', '주거 변화', 'common', """
+T09|Let's talk about housing. What kinds of homes do people in your country live in these days? How are they different from the homes people lived in when you were a child? Describe the changes in detail.
+T13|Tell me about a housing problem that people in your country talk about these days. What is the problem, and what caused it? Explain how it affects people's lives in detail.
 """),
     ],
     [
-        block('yoga', '요가 루틴', 'survey', """
-T02|Tell me about a yoga pose you like. How do you do it? How does it make you feel?
-T03|What is your usual yoga routine like? When do you do it? How long does it take? It's okay if you only do yoga once in a while.
-T08|Have you ever had a problem while doing yoga, like hurting yourself or not being able to do a pose? What happened? What did you do?
-"""),
-        block('gym', '운동 경험', 'survey', """
-T02|Tell me about a kind of exercise you have tried at a gym. What do you do? What equipment do you use?
-T06|Tell me about the first time you worked out at a gym. Why did you go? Did anyone help you?
-T09|How have your thoughts about exercise changed over the years? What did you think before? What do you think now?
+        block('yoga', '요가', 'survey', """
+T02|You indicated in the survey that you do yoga. What do you wear, and what do you use when you do yoga? Describe your yoga clothes and equipment in as much detail as possible.
+T03|Tell me about your yoga routine. When and how often do you do yoga, and how long does it take? What do you do before you start and after you finish? Give me as many details as you can.
+T06|How did you first start doing yoga? What made you interested in it, and who did you learn from? Tell me about your first yoga experience in detail.
 """),
         block('neighborhood', '동네', 'common', """
-T02|Tell me about your neighborhood. What places are near your home? Which places do you use the most?
-T09|Tell me about a change in your neighborhood. What was it like before? What is it like now?
-T07|Tell me about a memorable time with a neighbor or someone in your area. What happened? Why do you remember it?
+T02|Tell me about your neighborhood. What kinds of buildings and places are there? Which places do you go to most often? Describe your neighborhood in as much detail as possible.
+T09|Tell me how your neighborhood has changed over the years. What was it like when you first moved there, and what is it like now? Explain the changes in detail.
+T07|Tell me about a memorable event that happened in your neighborhood. When was it, and who was there? What happened? Tell me the whole story from beginning to end.
 """),
-        block('park', '공원에서 만나기', 'survey', """
-T11|Your friend wants to meet at a park you have never been to. Call your friend and ask three or four questions about how to find the place and what to bring.
-T12|You arrive at the park, but the entrance your friend told you about is closed. Call your friend, explain where you are, and give two ways you could still meet.
-T08|That's the end of the role-play. Have you ever had trouble finding someone you were supposed to meet? What happened? How did you finally meet?
+        block('gym', '헬스', 'survey', """
+T02|You indicated in the survey that you go to a gym. What kinds of exercise do you do there? Which machines or equipment do you use? Tell me in as much detail as possible.
+T09|How has the way you exercise changed since you first started going to a gym? What did you do at first, and what do you do now? Explain the changes in detail.
+T07|Tell me about a memorable experience you had at a gym. Maybe you met someone, or something unexpected happened. When was it, and what happened? Tell me the story from beginning to end.
 """),
-        block('concerts', '콘서트 관람 방식', 'survey', """
-T10|Compare going to a concert in person and watching a concert online. How are they different? Which do you prefer, and why?
-T13|What are people around you saying about concerts these days, like ticket prices or getting tickets? Why is it an issue for them?
+        block('park', '공원 소풍', 'survey', """
+T11|I'd like to give you a situation and ask you to act it out. A friend invited you to a picnic at a park you have never been to. Call your friend and ask three or four questions about the park and the picnic.
+T12|I'm sorry, but there is a problem I need you to resolve. On the day of the picnic, you find out that it is going to rain heavily all afternoon. Call your friend, explain the situation, and suggest two or three alternatives.
+T08|That's the end of the situation. Have you ever had to change an outdoor plan because of bad weather? What had you planned, and what did you do instead? Tell me the story from beginning to end.
+"""),
+        block('food', '음식과 식습관', 'common', """
+T09|Let's talk about food. How have eating habits in your country changed over the years? Compare what people ate and how they ate in the past with what people do today.
+T13|What do people in your country say about food these days? For example, many people order delivery food instead of cooking. Tell me about one change or concern and explain what you think about it.
 """),
     ],
     [
-        block('shows', '공연 취향', 'survey', """
-T02|Tell me about a performer or group you like to see on stage. What kind of show do they do? What is special about them?
-T05|Tell me about the last live show you watched, in person or on TV. Why did you watch it? What did you think?
-T09|How are the shows you like now different from the ones you liked when you were younger? What changed?
-"""),
-        block('travel', '국내 여행 경험', 'survey', """
-T02|Tell me about a place you stayed on a trip in your country. What was it like? What was nearby?
-T05|Tell me about your last trip in your country. What did you do first? What was the best part?
-T08|Have you ever had to change your plans during a trip in your country? What happened? What did you decide to do?
-"""),
         block('recycling', '재활용', 'common', """
-T04|How do people recycle where you live? What do you do at home? Where do you take the recycling?
-T09|How is recycling today different from the past? What rules or habits have changed?
-T08|Have you ever had a problem with recycling or throwing something away? What was it? How did you find out what to do?
+T04|Tell me how recycling works in your country. What kinds of things do people recycle, and where do they take them? Describe the steps in as much detail as possible.
+T09|How is recycling today different from when you were a child? What did people do with their trash back then, and what do they do now? Explain the changes in detail.
+T08|Tell me about a time you had a problem with recycling or throwing something away. Maybe you did not know how to throw away a large item. What happened, and how did you solve it? Tell me everything.
 """),
-        block('instrument', '연습 공간 예약', 'survey', """
-T11|You want to book a room at a music practice studio for an afternoon. Call the studio and ask three or four questions about the room and how to book it.
-T12|You arrive at the studio, but your room was given to someone else. Talk to the person at the front desk, explain your booking, and give two ways to solve the problem.
-T08|That's the end of the role-play. Have you ever arrived somewhere and found that your booking was not there? What did you say? How was it solved?
+        block('shows', '공연', 'survey', """
+T02|You indicated in the survey that you enjoy watching performances. Tell me about a performer or a group you like to see on stage. What kind of performance do they give, and what is special about them? Describe them in detail.
+T05|Tell me about the most recent performance you saw. Where was it, and who were you with? Tell me everything you did that day from beginning to end.
+T06|Tell me about the first performance you ever saw. How old were you, and who took you there? What do you remember about it? Give me as many details as you can.
 """),
-        block('walking', '걷기와 조깅', 'survey', """
-T10|Compare going for a walk and going for a jog. How are they different? When do you choose each one?
-T13|More people walk or jog for their health these days. Why do you think that is? What changes have you noticed?
+        block('travel', '국내 여행', 'survey', """
+T02|You indicated in the survey that you take trips within your country. Which cities or areas do people in your country like to visit? Choose one place and describe what it looks like and what people can do there in detail.
+T05|Tell me about the last trip you took in your country. Where did you go, and how did you get there? Describe what you did from the first day to the last.
+T08|Tell me about a time something unexpected happened during a trip in your country. What happened, and how did you deal with it? Tell me the whole story from beginning to end.
+"""),
+        block('instrument', '연습실 예약', 'survey', """
+T11|I'd like to give you a situation and ask you to act it out. You want to book a room at a music practice studio for this weekend. Call the studio and ask three or four questions about the rooms and the prices.
+T12|I'm sorry, but there is a problem I need you to resolve. You arrived at the studio, but the room you booked was given to someone else. Talk to the person at the front desk, explain the situation, and offer two or three alternatives.
+T08|That's the end of the situation. Have you ever had a problem with a reservation? What was the problem, and how was it solved? Tell me the story from beginning to end.
+"""),
+        block('park', '공원과 공공장소', 'survey', """
+T09|Let's talk about parks in your country. How are parks today different from the parks you went to when you were a child? Compare what they looked like and what people did there.
+T13|What problems do people talk about at parks or other public places these days? For example, some people complain about noise or trash. Tell me about one problem and explain why it matters.
 """),
     ],
     [
-        block('concerts', '콘서트 경험', 'survey', """
-T02|What kind of concert would you most like to go to? What kind of music would it have? Why would you like it?
-T04|How do you get ready to go to a concert? What do you check before you leave? What do you bring?
-T07|Tell me about a concert that left a strong impression on you. What happened? How did you feel?
+        block('concerts', '콘서트', 'survey', """
+T02|You indicated in the survey that you go to concerts. Tell me about a concert hall or another place where you have seen a concert. What does it look like inside and outside? Describe it in as much detail as possible.
+T04|Tell me what you do on the day of a concert. How do you get ready, and how do you get there? Describe everything you do before, during, and after the concert in order.
+T05|Tell me about the last concert you went to. Who performed, and who did you go with? What was the best part? Describe that day from beginning to end.
 """),
-        block('vacation', '집에서 쉬는 경험', 'survey', """
-T02|What do you like to do on a day off at home? What do you need for it? Why is it relaxing?
-T07|Tell me about a vacation at home that was better than you expected. What did you do? Who were you with?
-T08|Has a quiet day at home ever been interrupted? What happened? How did the rest of the day go?
+        block('vacation', '집에서 보내는 휴가', 'survey', """
+T02|You indicated in the survey that you stay at home during your vacations. Who do you like to see and spend time with on those days? Tell me about these people and what you do together in detail.
+T03|Tell me about a typical day of your vacation at home. What do you do in the morning, in the afternoon, and in the evening? Give me as many details as you can.
+T07|Tell me about a memorable vacation you spent at home. When was it, and what did you do? What made it so special? Tell me the whole story from beginning to end.
 """),
-        block('restaurants', '외식', 'common', """
-T02|Tell me about a restaurant you like. What is the food like? What is the atmosphere like?
-T03|How do you choose a restaurant when you meet someone for a meal? Who decides? What do you usually order?
-T08|Have you ever had a problem at a restaurant? What was the problem? What happened in the end?
+        block('restaurants', '식당과 외식', 'common', """
+T02|Tell me about your favorite restaurant. Where is it, and what is on the menu? Describe the place and the food in as much detail as possible.
+T05|Tell me about the last time you ate at a restaurant. Where did you go, and who were you with? What did you order? Describe that meal from beginning to end.
+T07|Tell me about a memorable experience you had at a restaurant. Maybe it was a special day, or the food or the service surprised you. What happened? Tell me everything in detail.
 """),
         block('travel_abroad', '해외여행 투어', 'survey', """
-T11|You are visiting another country and want to join a half-day tour. Call the tour company and ask three or four questions before you book.
-T12|You booked the tour, but the company changed the meeting place to somewhere you cannot reach in time. Call the company, explain the problem, and give two ways to solve it.
-T08|That's the end of the role-play. Have you ever needed help changing your plans while traveling? Who helped you? How did it work out?
+T11|I'd like to give you a situation and ask you to act it out. You are visiting another country and want to join a one-day city tour. Call the tour company and ask three or four questions before you book.
+T12|I'm sorry, but there is a problem I need you to resolve. You booked the tour, but on the morning of the tour, you woke up late and missed the bus. Call the tour company, explain your situation, and offer two or three alternatives.
+T08|That's the end of the situation. Have you ever missed something important while traveling, such as a bus, a train, or a flight? What happened, and what did you do? Tell me the story from beginning to end.
 """),
-        block('shows', '공연장과 관객', 'survey', """
-T10|Compare watching a show at a small theater and at a big theater. How are they different? Which do you prefer?
-T14|Some people take photos or videos with their phones during a show. What do you think about this? Is it okay or not? Why?
+        block('fashion', '패션', 'common', """
+T09|Let's talk about fashion. What kinds of clothes do people in your country wear these days? How is that different from what people wore when you were a child? Describe the changes in detail.
+T13|How has the way people shop for clothes changed in your country? For example, many people buy clothes online now. Tell me about one change and explain how it affects shoppers and stores.
 """),
     ],
     [
-        block('instrument', '악기 연주 변화', 'survey', """
-T02|Tell me about a song or piece of music you like to play or want to learn. What is it like? What part is hard for you?
-T05|Tell me about the last time you played your instrument. Where were you? What did you play?
-T09|How is the way you play your instrument now different from when you first started? What has changed?
+        block('walking', '걷기', 'survey', """
+T02|You indicated in the survey that you like to take walks. Tell me about your favorite place to walk. What is the path like, and what do you see and hear there? Describe it in as much detail as possible.
+T06|When did you start taking walks? Why did you start, and who did you walk with at first? Tell me how your walks have changed since then in detail.
+T07|Tell me about a memorable experience you had while taking a walk. Maybe you saw something interesting or met someone. When was it, and what happened? Tell me the whole story from beginning to end.
 """),
-        block('park', '공원의 변화', 'survey', """
-T02|What makes a park a nice place for you? Use a park you know as an example. What does it have?
-T09|How has a park you know changed over time? What was there before? What is there now?
-T08|Has a visit to a park ever been ruined by crowds, construction, or something else? What happened? What did you do?
+        block('family_friends', '가족과 친구', 'common', """
+T02|Tell me about a family member or a friend you are close to. What does this person look like, and what is his or her personality like? Describe this person in as much detail as possible.
+T03|Tell me what you usually do when you spend time with your family or friends. Where do you go, and what do you talk about? Give me as many details as you can.
+T07|Tell me about a memorable day you spent with your family or a friend. When was it, and what did you do together? Why was it special? Tell me the whole story from beginning to end.
 """),
-        block('communication', '연락과 소통', 'common', """
-T03|How do you keep in touch with friends who live far away? How often do you talk? What do you talk about?
-T10|Compare talking on the phone and sending messages to a friend. What is good or bad about each?
-T07|Tell me about a memorable phone call or message you got. Who was it from? What did they tell you?
+        block('travel_abroad', '해외여행', 'survey', """
+T02|You indicated in the survey that you travel abroad. Which countries do people in your country like to visit? Tell me about one of those places and describe what it is like in as much detail as possible.
+T06|Tell me about the first time you traveled to another country. How old were you, and where did you go? What surprised you there? Tell me about that trip in detail.
+T07|Tell me about the most memorable trip abroad you have taken. Where did you go, and what did you do there? What made it unforgettable? Tell me the whole story from beginning to end.
 """),
-        block('walking', '산책 약속', 'survey', """
-T11|A friend asks you to go for a walk this weekend on a trail you don't know. Call your friend and ask three or four questions about the walk.
-T12|You planned the walk, but now heavy rain is expected that day. Call your friend, explain your concern, and suggest two other things you could do together.
-T08|That's the end of the role-play. Has bad weather ever made you change an outdoor plan? What did you do instead? Did you enjoy it?
+        block('jogging', '운동화 구매', 'survey', """
+T11|I'd like to give you a situation and ask you to act it out. You want to buy a new pair of running shoes. Call a sports store and ask three or four questions about the shoes you want.
+T12|I'm sorry, but there is a problem I need you to resolve. The running shoes you ordered have arrived, but they are the wrong size and the wrong color. Call the store, explain the problem, and offer two or three alternatives.
+T08|That's the end of the situation. Have you ever received something different from what you ordered? What was it, and what did you do about it? Tell me everything in detail.
 """),
-        block('travel_abroad', '여행지와 관광', 'survey', """
-T10|Compare traveling in your country and traveling abroad. What is the same when you get ready? What is different when you get there?
-T13|How do people choose where to travel abroad these days? What has changed? Give me an example.
+        block('holidays', '명절과 휴일', 'common', """
+T09|Let's talk about holidays in your country. How did people celebrate big holidays when you were a child? How do they celebrate them these days? Describe what has changed and why.
+T14|Some people think it is fine to travel during big holidays instead of visiting family. What do people in your country say about this? Tell me what you think and give reasons for your opinion.
 """),
     ],
 ]
