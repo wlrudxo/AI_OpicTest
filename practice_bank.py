@@ -267,10 +267,10 @@ T13|What do people in your country say about holidays these days? For example, s
 """),
     ],
     [
-        block('concerts', '콘서트', 'survey', """
-T02|You indicated in the survey that you go to concerts. What kinds of concerts do you like, and which singers or bands do you want to see? Explain what you like about their music in detail.
-T03|Tell me what you usually do on the day of a concert. How do you get your tickets, and how do you get there? What do you do before and after the concert?
-T07|Tell me about the most memorable concert you have been to. Who performed, and where was it? What happened, and how did the crowd react? Tell me the whole story from beginning to end.
+        block('reading', '독서', 'survey', """
+T02|You indicated in the survey that you enjoy reading. What kinds of novels or stories do you like to read these days? Tell me about your favorite genre and describe what a typical story in that genre is like.
+T03|Tell me about your reading routine. When and where do you usually read, and how do you choose what to read next? Describe it in as much detail as possible.
+T07|Tell me about the most memorable novel or story you have ever read. Who was the main character, and what happened in the story? Explain why you still remember it, from beginning to end.
 """),
         block('geography', '지형과 야외 활동', 'common', """
 T02|Tell me about the geography of your country. Are there many mountains, rivers, or beaches? Describe what the land looks like in as much detail as possible.
