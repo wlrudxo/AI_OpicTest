@@ -5,6 +5,7 @@ const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
 // Chromium Android can promote partial hypotheses to final results in continuous mode.
 const androidRecognition=navigator.userAgentData?.platform==='Android'||/Android/i.test(navigator.userAgent||'');
 const KEY='opic-portable-v1-'+DATA.profile;
+const latest=KEY+'-'+DATA.version;
 const MIC_KEY='opic-microphone-checked-v1';
 let entering=false;
 let state=null, recognition=null, listening=false, wanted=false, stopping=null, stopResolve=null;
@@ -36,16 +37,19 @@ async function enterExam(resume=false){
  $('start').textContent='시험 준비 중…';startMessage('');
  try{
   stopAudio();await stopRecognition();testing=false;$('stop-check').hidden=true;
-  if(!resume)state={profile:DATA.profile,bank:DATA.version,set:Number($('set').value),status:'active',startedAt:new Date().toISOString(),deadline:Date.now()+2400000,cursor:0,middle:false,answers:Array.from({length:15},()=>({raw:'',edited:null,seconds:0,plays:0,status:'unanswered',events:[]}))};
-  save();advance();timer();startMessage('');
+  if(!resume)state={key:latest+'-'+Date.now()+'-'+Math.random(),profile:DATA.profile,bank:DATA.version,set:Number($('set').value),status:'active',startedAt:new Date().toISOString(),deadline:Date.now()+2400000,cursor:0,middle:false,answers:Array.from({length:15},()=>({raw:'',edited:null,seconds:0,plays:0,status:'unanswered',events:[]}))};
+  if(!resume)save(true);advance();timer();startMessage('');
  }catch(error){startMessage(error.message);}
  finally{entering=false;$('start').disabled=false;$('resume').disabled=false;$('start').textContent='시험 시작';}
 }
 const seconds=n=>`${String(Math.floor(Math.max(0,n)/60)).padStart(2,'0')}:${String(Math.max(0,n)%60).padStart(2,'0')}`;
 function show(id){for(const p of ['home','exam','middle','review'])$(p).hidden=p!==id;notice('');window.scrollTo(0,0);}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch{notice('브라우저에 임시 저장하지 못했습니다. 결과 파일을 내려받아 보관해주세요.');}}
+function save(select=false){try{
+ if(!state.key){state.key=latest+'-'+state.startedAt;select=true;}
+ localStorage.setItem(state.key,JSON.stringify(state));
+ if(select)localStorage.setItem(latest,state.key);}catch{notice('브라우저에 임시 저장하지 못했습니다. 결과 파일을 내려받아 보관해주세요.');}}
 function textNow(){return [prefix,finalText,interimText].filter(Boolean).join(' ').trim();}
-function stash(){if(testing){$('check-result').textContent=textNow()||'듣고 있습니다…';return;}if(!state||state.status!=='active')return;current().raw=textNow();if(current().status!=='stt_error')current().status=current().raw?'transcribed':'no_speech';$('live').textContent=current().raw;save();}
+function stash(persist=true){if(testing){$('check-result').textContent=textNow()||'듣고 있습니다…';return;}if(!state||state.status!=='active')return;current().raw=textNow();if(current().status!=='stt_error')current().status=current().raw?'transcribed':'no_speech';$('live').textContent=current().raw;if(persist)save();}
 function phase(title,detail,active=false){$('phase').textContent=title;$('detail').textContent=detail;$('orb').textContent=active?'●':'▶';$('orb').classList.toggle('active',active);}
 function stopAudio(){audioToken++;cancelAudio?.();cancelAudio=null;BrowserSpeech.cancel();}
 function errorText(code){return ({'not-allowed':'마이크 권한이 거부되었습니다. 주소창의 사이트 설정에서 마이크를 허용해주세요.','service-not-allowed':'이 브라우저에서는 STT 서비스를 사용할 수 없습니다. 브라우저와 인터넷 연결을 확인해주세요.','audio-capture':'사용할 수 있는 마이크가 없습니다. 입력 장치를 확인해주세요.','network':'음성인식 서버에 연결하지 못했습니다. 인터넷 연결을 확인해주세요.','language-not-supported':'이 브라우저에서 영어 음성인식을 지원하지 않습니다.','no-speech':'음성이 감지되지 않았습니다.'})[code]||'음성인식이 중단되었습니다. 다시 시작해주세요.';}
@@ -56,18 +60,18 @@ function startRecognition(){
  // Android uses one utterance per recognition run; onend automatically starts the next.
  const r=new Recognition();recognition=r;r.lang='en-US';r.continuous=!androidRecognition;r.interimResults=true;wanted=true;
  r.onstart=()=>{if(r!==recognition)return;listening=true;rememberMic();captureStart=Date.now();if(!testing){phase('답변을 듣고 있습니다.','답변을 마친 뒤 Next를 누르세요.',true);$('next').disabled=false;$('retry').hidden=true;}else $('check-result').textContent='영어로 짧게 말해보세요.';};
- r.onresult=e=>{if(r!==recognition)return;finalText='';interimText='';for(let i=0;i<e.results.length;i++){const t=e.results[i][0].transcript.trim();if(e.results[i].isFinal)finalText+=(finalText?' ':'')+t;else interimText+=(interimText?' ':'')+t;}errors=0;if(!testing)current().status='transcribed';stash();};
+ r.onresult=e=>{if(r!==recognition)return;finalText='';interimText='';for(let i=0;i<e.results.length;i++){const t=e.results[i][0].transcript.trim();if(e.results[i].isFinal)finalText+=(finalText?' ':'')+t;else interimText+=(interimText?' ':'')+t;}errors=0;if(testing||current().raw!==textNow()||current().status==='stt_error'){if(!testing)current().status='transcribed';stash();}};
  r.onerror=e=>{if(r!==recognition)return;if(e.error==='aborted'&&!wanted)return;if(e.error==='no-speech'){if(!testing)current().events.push('음성 미감지');return;}wanted=false;notice(errorText(e.error));if(!testing){current().events.push('STT 오류: '+e.error);current().status='stt_error';save();$('retry').hidden=false;$('next').disabled=false;phase('음성인식을 확인해주세요.','입력 상태를 확인하고 다시 시작할 수 있습니다.');}};
- r.onend=()=>{if(r!==recognition)return;stash();if(listening&&!testing){current().seconds+=Math.round((Date.now()-captureStart)/1000);save();}listening=false;recognition=null;if(stopResolve){const resolve=stopResolve;stopResolve=null;resolve();return;}if(wanted){if(++errors>3){wanted=false;notice('음성인식이 반복해서 종료됩니다. 브라우저의 마이크와 인터넷 연결을 확인해주세요.');if(!testing)$('retry').hidden=false;return;}retryTimer=setTimeout(()=>{if(!wanted)return;try{startRecognition();}catch(error){notice(error.message);if(!testing)phase('음성인식을 다시 시작해주세요.','아래 버튼을 눌러 답변을 이어가세요.');}},300);}};
+ r.onend=()=>{if(r!==recognition)return;stash(!listening);if(listening&&!testing){current().seconds+=Math.round((Date.now()-captureStart)/1000);save();}listening=false;recognition=null;if(stopResolve){const resolve=stopResolve;stopResolve=null;resolve();return;}if(wanted){if(++errors>3){wanted=false;notice('음성인식이 반복해서 종료됩니다. 브라우저의 마이크와 인터넷 연결을 확인해주세요.');if(!testing)$('retry').hidden=false;return;}retryTimer=setTimeout(()=>{if(!wanted)return;try{startRecognition();}catch(error){notice(error.message);if(!testing)phase('음성인식을 다시 시작해주세요.','아래 버튼을 눌러 답변을 이어가세요.');}},300);}};
  try{r.start();}catch(e){recognition=null;wanted=false;if(!testing)$('retry').hidden=false;throw new Error('음성인식을 시작하지 못했습니다. 브라우저와 마이크 권한을 확인해주세요.');}
 }
 async function stopRecognition(){
  wanted=false;clearTimeout(retryTimer);if(stopping)return stopping;if(!recognition)return;
  const r=recognition;
- stopping=new Promise(resolve=>{let done=false;const finish=()=>{if(done)return;done=true;clearTimeout(timeout);stopResolve=null;resolve();};const timeout=setTimeout(()=>{if(r===recognition){stash();if(listening&&!testing)current().seconds+=Math.round((Date.now()-captureStart)/1000);recognition=null;listening=false;try{r.abort();}catch{}if(!testing){current().events.push('음성인식 종료 응답 지연: 마지막 임시 인식문 포함');save();}}finish();},1800);stopResolve=finish;try{r.stop();}catch{recognition=null;finish();}});
+ stopping=new Promise(resolve=>{let done=false;const finish=()=>{if(done)return;done=true;clearTimeout(timeout);stopResolve=null;resolve();};const timeout=setTimeout(()=>{if(r===recognition){stash(false);if(listening&&!testing)current().seconds+=Math.round((Date.now()-captureStart)/1000);recognition=null;listening=false;try{r.abort();}catch{}if(!testing){current().events.push('음성인식 종료 응답 지연: 마지막 임시 인식문 포함');save();}}finish();},1800);stopResolve=finish;try{r.stop();}catch{recognition=null;finish();}});
  await stopping;stopping=null;
 }
-function draw(){show('exam');$('exam-set').textContent=`${DATA.profile} · ${String(state.set).padStart(2,'0')}회차 · 5–5`;$('number').textContent=String(state.cursor+1).padStart(2,'0');$('progress').innerHTML=state.answers.map((_,i)=>`<span class="${i<state.cursor?'done':i===state.cursor?'current':''}"></span>`).join('');$('live').textContent=current().raw;$('next').disabled=!current().plays;$('next').textContent=state.cursor===14?'Finish ❯':'Next ❯';$('play').disabled=current().plays>=2;$('play').textContent=current().plays?'▶ REPLAY':'▶ PLAY';$('plays').textContent=`청취 ${current().plays} / 2회`;$('retry').hidden=!current().plays;replayUntil=0;phase(current().plays?'답변을 이어갈 수 있습니다.':'질문을 들어주세요.',current().plays?'음성인식 다시 시작을 누르면 이어서 답변할 수 있습니다.':'PLAY를 누르면 질문이 재생됩니다.');}
+function draw(){errors=0;show('exam');$('exam-set').textContent=`${DATA.profile} · ${String(state.set).padStart(2,'0')}회차 · 5–5`;$('number').textContent=String(state.cursor+1).padStart(2,'0');$('progress').innerHTML=state.answers.map((_,i)=>`<span class="${i<state.cursor?'done':i===state.cursor?'current':''}"></span>`).join('');$('live').textContent=current().raw;$('next').disabled=!current().plays;$('next').textContent=state.cursor===14?'Finish ❯':'Next ❯';$('play').disabled=current().plays>=2;$('play').textContent=current().plays?'▶ REPLAY':'▶ PLAY';$('plays').textContent=`청취 ${current().plays} / 2회`;$('retry').hidden=!current().plays;replayUntil=current().until||0;if(current().plays&&Date.now()>replayUntil)$('play').disabled=true;phase(current().plays?'답변을 이어갈 수 있습니다.':'질문을 들어주세요.',current().plays?'음성인식 다시 시작을 누르면 이어서 답변할 수 있습니다.':'PLAY를 누르면 질문이 재생됩니다.');}
 function advance(){save();if(state.cursor===7&&!state.middle){show('middle');return;}draw();}
 function tick(){if(state?.status!=='active')return;const left=Math.max(0,Math.ceil((state.deadline-Date.now())/1000));$('timer').textContent=seconds(left);$('timer').classList.toggle('urgent',left<300);if(replayUntil&&Date.now()>replayUntil){$('play').disabled=true;replayUntil=0;}if(!left){if(busy&&cancelAudio)stopAudio();if(!busy)finish(false,'제한시간 종료').catch(e=>notice(e.message));}}
 function timer(){clearInterval(ticker);ticker=setInterval(tick,250);tick();}
@@ -83,7 +87,7 @@ async function play(){
   const [completed]=await Promise.all([BrowserSpeech.speak(question().prompt,{voiceURI:$('voices').value,onStart:()=>{current().plays++;save();}}),stopped]);
   if(!completed||token!==audioToken)return;
   $('plays').textContent=`청취 ${current().plays} / 2회`;
-  replayUntil=current().plays===1?Date.now()+5000:0;
+  current().until=replayUntil=current().plays===1?Date.now()+5000:0;save();
   $('play').textContent='▶ REPLAY';$('play').disabled=current().plays>=2;
   startRecognition();
  }catch(e){
@@ -115,7 +119,13 @@ bind('check-audio',async()=>{
 });
 bind('check-stt',async()=>{stopAudio();await stopRecognition();testing=true;errors=0;$('stop-check').hidden=false;startRecognition();});
 bind('stop-check',async()=>{await stopRecognition();testing=false;$('stop-check').hidden=true;});
-try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved&&saved.profile===DATA.profile&&saved.bank===DATA.version&&saved.set>=1&&saved.set<=10&&saved.cursor>=0&&saved.cursor<15&&saved.answers?.length===15)state=saved;}catch{}
+try{const saved=JSON.parse(localStorage.getItem(localStorage.getItem(latest)||KEY)||'null');if(saved&&saved.bank!==DATA.version&&saved.answers){
+ const link=document.createElement('a');
+ link.href=URL.createObjectURL(new Blob([JSON.stringify(saved,null,2)],{type:'application/json'}));
+ link.download='OPIc_previous.json';link.textContent='이전 문제은행 답변 내려받기';
+ $('home').append(link);
+}
+if(saved&&saved.profile===DATA.profile&&saved.bank===DATA.version&&saved.set>=1&&saved.set<=10&&saved.cursor>=0&&saved.cursor<15&&saved.answers?.length===15)state=saved;}catch{}
 const secure=window.isSecureContext!==false;
 startMessage(supportProblem()||'사전 테스트 없이 바로 시작하세요. 첫 답변 때 마이크 권한을 요청하면 허용해주세요.');
 $('support').textContent='브라우저가 권한을 매번 묻는다면 사이트 설정에서 마이크를 허용해주세요. 권한 유지 여부는 브라우저 설정을 따릅니다.';
@@ -123,5 +133,5 @@ $('check-stt').disabled=!Recognition||!secure;$('check-audio').disabled=!Browser
 try{if(localStorage.getItem(MIC_KEY)==='yes')$('check-result').textContent='이전에 마이크 연결을 확인했습니다. 다시 테스트하지 않아도 됩니다.';}catch{}
 BrowserSpeech.populate($('voices'));
 window.speechSynthesis?.addEventListener('voiceschanged',()=>BrowserSpeech.populate($('voices')));
-window.addEventListener('beforeunload',e=>{if(state?.status==='active'){save();e.preventDefault();e.returnValue='';}});
+window.addEventListener('beforeunload',e=>{if(state?.status==='active'){e.preventDefault();e.returnValue='';}});
 home();

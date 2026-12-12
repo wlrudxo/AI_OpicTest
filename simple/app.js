@@ -10,7 +10,10 @@ const setNo = () => String($('set').value).padStart(2, '0');
 let profile = DATA.profiles[saved.profile] ? saved.profile : Object.keys(DATA.profiles)[0];
 let qs = [], i = 0, token = 0, ticker = null, times = [];
 let phase = 'waiting', paused = false, round = 1, answerMs = 0, totalMs = 0, lastTime = performance.now();
-const save = () => localStorage.setItem(KEY, JSON.stringify({profile, set: $('set').value, voice: $('voice').value, rate: $('rate').value, autoplay: $('autoplay').checked}));
+const save = () => {
+    Object.assign(saved, {profile, set: $('set').value, voice: $('voice').value, rate: $('rate').value, autoplay: $('autoplay').checked});
+    try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch { /* Session-only settings. */ }
+  };
 const show = id => ['home', 'exam', 'done'].forEach(s => { $(s).hidden = s !== id; });
 const speak = text => BrowserSpeech.speak(text, {voiceURI: $('voice').value, rate: Number($('rate').value)});
 const wait = ms => new Promise(r => setTimeout(r, ms));

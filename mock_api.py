@@ -1,4 +1,5 @@
 import asyncio
+import logging
 import json
 from pathlib import Path
 import re
@@ -17,6 +18,7 @@ from survey import catalog, GROUPS
 router = APIRouter(prefix='/api')
 ROOT = Path(__file__).resolve().parent / 'data/sessions'
 queue = asyncio.Queue()
+AUDIO_TYPES = {'audio/webm': '.webm', 'audio/ogg': '.ogg', 'audio/mp4': '.mp4', 'audio/wav': '.wav'}
 
 
 def folder(sid):
@@ -64,22 +66,46 @@ async def worker(model, gpu_lock):
         except asyncio.CancelledError:
             raise
         except Exception as exc:
-            s = read(sid)
-            answer(s, aid).update(stt_status='failed', error=str(exc))
-            save(s)
+            try:
+                s = read(sid)
+                answer(s, aid).update(stt_status='failed', error=str(exc))
+                save(s)
+            except Exception:
+                logging.exception('Cannot persist STT failure for %s', sid)
         finally:
             queue.task_done()
 
 
+def sessions():
+    for path in ROOT.glob('*/session.json'):
+        try:
+            yield json.loads(path.read_text(encoding='utf-8'))
+        except (OSError, ValueError):
+            logging.exception('Cannot load %s', path)
+
+
 def recover():
     ROOT.mkdir(parents=True, exist_ok=True)
-    for path in ROOT.glob('*/session.json'):
-        s = json.loads(path.read_text(encoding='utf-8'))
-        for a in s['answers']:
-            if a['stt_status'] in ['queued', 'running']:
-                a['stt_status'] = 'queued'
-                queue.put_nowait((s['id'], a['id']))
-        save(s)
+    for s in sessions():
+        try:
+            changed = False
+            for a in s['answers']:
+                if a['stt_status'] == 'running':
+                    a['stt_status'] = 'queued'
+                    changed = True
+                if a['stt_status'] == 'queued':
+                    queue.put_nowait((s['id'], a['id']))
+            if changed:
+                save(s)
+        except (KeyError, TypeError, OSError, HTTPException):
+            logging.exception('Cannot recover session')
+
+
+def screen(s):
+    for a in s['answers']:
+        if a.get('result'):
+            a['result'].pop('segments', None)
+    return s
 
 
 class Setup(BaseModel):
@@ -131,9 +157,11 @@ async def create(body: Setup):
 @router.get('/sessions')
 async def history():
     out = []
-    for path in ROOT.glob('*/session.json'):
-        s = json.loads(path.read_text(encoding='utf-8'))
-        out.append({k: s[k] for k in ['id', 'created_at', 'status', 'cursor', 'setup']})
+    for s in sessions():
+        try:
+            out.append({k: s[k] for k in ['id', 'created_at', 'status', 'cursor', 'setup']})
+        except (KeyError, TypeError):
+            continue
     return sorted(out, key=lambda s: s['created_at'], reverse=True)
 
 
@@ -141,8 +169,11 @@ async def history():
 async def get_session(sid: str):
     s = read(sid)
     feedback = folder(sid) / 'feedback.json'
-    s['feedback'] = json.loads(feedback.read_text(encoding='utf-8')) if feedback.exists() else None
-    return s
+    try:
+        s['feedback'] = json.loads(feedback.read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        s['feedback'] = None
+    return screen(s)
 
 
 @router.post('/sessions/{sid}/start')
@@ -152,7 +183,7 @@ async def start(sid: str):
         now = time.time()
         s.update(status='active', started_at=now, deadline=None if practice(s) else now+2400)
         save(s)
-    return s
+    return screen(s)
 
 
 def practice(s):
@@ -181,9 +212,13 @@ async def play(sid: str):
     n = s['plays'].get(q['id'], 0)
     if n >= 2 and s['setup']['mode'] == 'exam':
         raise HTTPException(409, '질문은 두 번까지 들을 수 있습니다.')
+    if not practice(s):
+        if n and time.time() > s.get('replay_until', 0):
+            raise HTTPException(409, '다시 듣기 시간이 지났습니다.')
+        s['replay_until'] = time.time() + 5 if not n else 0
     s['plays'][q['id']] = n+1
     save(s)
-    return {'count': n+1}
+    return {'count': n+1, 'until': s.get('replay_until')}
 
 
 class Adjust(BaseModel):
@@ -202,7 +237,7 @@ async def adjust(sid: str, body: Adjust):
         elif body.choice == 'harder':
             q['prompt'] = adjusted_prompt(q, 'harder')
     save(s)
-    return s
+    return screen(s)
 
 
 @router.post('/sessions/{sid}/answers/{qid}')
@@ -212,11 +247,11 @@ async def upload_answer(sid: str, qid: str, request: Request):
         raise HTTPException(400, '답변 식별자가 필요합니다.')
     s = read(sid)
     if any(a['id'] == token for a in s['answers']):
-        return s
+        return screen(s)
     if current(s)['id'] != qid:
         raise HTTPException(409, '현재 문항과 일치하지 않습니다.')
     mime = request.headers.get('content-type', '').split(';')[0]
-    suffix = {'audio/webm': '.webm', 'audio/ogg': '.ogg', 'audio/mp4': '.mp4', 'audio/wav': '.wav'}.get(mime)
+    suffix = AUDIO_TYPES.get(mime)
     skipped = mime == 'application/x-opic-skip'
     if not suffix and not skipped:
         raise HTTPException(415, '녹음 형식을 지원하지 않습니다.')
@@ -231,7 +266,7 @@ async def upload_answer(sid: str, qid: str, request: Request):
     # Re-read after awaiting upload, so double clicks cannot advance twice.
     s = read(sid)
     if any(a['id'] == token for a in s['answers']):
-        return s
+        return screen(s)
     if current(s)['id'] != qid:
         raise HTTPException(409, '이미 저장된 문항입니다.')
     filename = qid + '-' + token + (suffix or '')
@@ -248,7 +283,7 @@ async def upload_answer(sid: str, qid: str, request: Request):
     save(s)
     if not skipped:
         queue.put_nowait((sid, token))
-    return s
+    return screen(s)
 
 
 def advance_cursor(s):
@@ -270,7 +305,7 @@ async def next_question(sid: str, body: Next):
     if s['status'] == 'active' and s['cursor'] < len(s['questions']) and current(s)['id'] == body.question_id:
         advance_cursor(s)
         save(s)
-    return s
+    return screen(s)
 
 
 @router.post('/sessions/{sid}/finish')
@@ -278,7 +313,7 @@ async def finish(sid: str):
     s = read(sid)
     s['status'] = 'completed'
     save(s)
-    return s
+    return screen(s)
 
 
 @router.get('/sessions/{sid}/audio/{aid}')

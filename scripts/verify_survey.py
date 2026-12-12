@@ -34,7 +34,8 @@ def main():
                 assert all(q['prompt'].strip() for q in questions)
         if item['group'] in ('leisure', 'hobbies', 'sports', 'vacations'):
             questions = build_questions(selection, 1, 5)
-            assert any(q['base_prompt'] == TOPICS[item['id']][1][0] for q in questions)
+            asked = any(q['base_prompt'] == TOPICS[item['id']][1][0] for q in questions)
+            assert asked == (item['id'] != 'no_exercise')
     new_choices = ['gaming', 'cafe', 'shopping', 'tv', 'news', 'bars',
                    'reading', 'photography', 'taekwondo', 'exercise_classes', 'travel', 'vacation']
     async def roundtrip():
