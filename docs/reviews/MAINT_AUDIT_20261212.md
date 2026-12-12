@@ -45,4 +45,6 @@ Python 3.12에서 소스 함수를 호출해 파일과 모델을 메모리 대�
 
 19건을 반영했다. 설문 69개와 문제은행 두 종류, 연습 모드, 전달판 음성인식과 ZIP 구성, 간단판 시험을 통과했다. scripts/verify_recovery.cjs에서 모의 녹음기가 먼저 멈춘 뒤 업로드 1회, 종료 요청 2회로 완료했고 다른 세션의 대기 녹음이 보존됐다. 깨진 JSON 한 건과 완료 세션 100건으로 시작할 때 재저장 0회, 연속 읽기 실패 후 전사 작업자 생존을 확인했다.
 
-실제 마이크, GPU 전사와 모바일 브라우저 인식은 별도 확인이 필요하다. .github/workflows/pages.yml은 main push 때 공개 배포하므로 maint-20261212 브랜치에만 반영한다.
+실제 마이크, GPU 전사와 모바일 브라우저 인식은 별도 확인이 필요하다.
+
+2026-12-12 main 병합 `0e14009` 후 [Pages 배포 48924028188](https://github.com/wlrudxo/AI_OpicTest/actions/runs/48924028188)가 성공했다. [첫 화면](https://wlrudxo.github.io/AI_OpicTest/)과 [KT](https://wlrudxo.github.io/AI_OpicTest/kt/)가 HTTP 200을 반환했고 줄바꿈을 통일한 KT HTML의 SHA-256이 로컬 빌드와 일치했다.
