@@ -1,9 +1,9 @@
 // Fake-TTS browser flow checks; these do not verify real device audio.
-// Run after build_simple.py: node scripts/verify_simple.cjs [screenshot-dir]
+// Run after build_simple.py: node scripts/verify_simple.cjs [screenshot-dir] (screenshots only when specified)
 const path = require('node:path'), fs = require('node:fs'), assert = require('node:assert/strict');
 const {chromium} = require('playwright');
 const file = 'file:///' + path.resolve('data/share/simple/index.html').replace(/\\/g, '/');
-const shots = process.argv[2] || 'output/playwright/simple';
+const shots = process.argv[2];
 const fakeTTS = () => {
   window.__spoken = []; let active;
   window.__end = () => { const u = active; active = null; u?.onend?.(); };
@@ -15,7 +15,7 @@ const fakeTTS = () => {
   window.SpeechSynthesisUtterance = function(text) { this.text = text; };
 };
 (async () => {
-  fs.mkdirSync(shots, {recursive: true});
+  if (shots) fs.mkdirSync(shots, {recursive: true});
   const browser = await chromium.launch({channel: 'chrome', headless: true});
   try {
     const page = await browser.newPage({viewport: {width: 390, height: 844}}), errors = [];
@@ -26,7 +26,7 @@ const fakeTTS = () => {
     const advance = ms => page.clock.runFor(ms);
     const end = () => page.evaluate(() => window.__end());
     const status = s => page.waitForFunction(s => document.getElementById('status').textContent.includes(s), s);
-    const shot = name => page.screenshot({path: path.join(shots, name + '.png'), fullPage: true});
+    const shot = name => shots && page.screenshot({path: path.join(shots, name + '.png'), fullPage: true});
     const clocks = async () => [await text('clock'), await text('total')];
     const layout = async () => assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), '390px has no horizontal overflow');
     await page.click('#profiles button:has-text("SH")'); await page.selectOption('#set', '3');

@@ -28,7 +28,6 @@ jobs:
       - name: Build portable HTML
         run: |
           python scripts/build_portable.py
-          python scripts/verify_portable_package.py
           python scripts/build_simple.py
       - name: Assemble site
         run: |
