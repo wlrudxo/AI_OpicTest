@@ -24,7 +24,7 @@ python -m venv .venv
 
 모델 설치 근거: [faster-whisper](https://github.com/SYSTRAN/faster-whisper). 모델의 이용 조건은 각 배포처를 확인하세요.
 
-`start.bat` 실행 후 [로컬 앱](http://127.0.0.1:8765)을 Chrome/Edge에서 엽니다. 최초 모델 로딩에는 시간이 걸릴 수 있습니다. Python 패키지 설치만으로 모델까지 준비되는 것은 아닙니다.
+`start.bat` 실행 후 [로컬 앱](http://127.0.0.1:8765)을 Chrome/Edge에서 엽니다. AnkiConnect와 함께 쓸 때는 PowerShell에서 `$env:OPIC_PORT=8767`을 설정하고 실행한다. 주소를 바꾸면 브라우저의 미전송 녹음과 설정은 기존 주소에서만 열리므로 먼저 기존 주소에서 저장을 마친다. 최초 모델 로딩에는 시간이 걸릴 수 있습니다. Python 패키지 설치만으로 모델까지 준비되는 것은 아닙니다.
 
 ## 사용 흐름
 

@@ -77,7 +77,7 @@ ROLES = [
 
 
 def legacy_questions(topics, set_number):
-    selected = list(dict.fromkeys(topics))
+    selected = [t for t in dict.fromkeys(topics) if t != "no_exercise"]
     group_by_id = {item['id']: item['group'] for item in catalog()}
     leisure = [t for t in selected if group_by_id.get(t) == 'leisure'] or selected
     other = [t for t in selected if group_by_id.get(t) != 'leisure'] or selected[1:]

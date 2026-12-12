@@ -1,5 +1,6 @@
 """Single-user microphone test, served only on localhost."""
 import asyncio
+import os
 from contextlib import asynccontextmanager
 from datetime import datetime
 import json
@@ -17,6 +18,8 @@ from fastapi.staticfiles import StaticFiles
 ROOT = Path(__file__).resolve().parent
 RECORDINGS = ROOT / 'data' / 'recordings'
 gpu_lock = asyncio.Lock()
+PORT = int(os.environ.get('OPIC_PORT') or '8765')
+ORIGINS = (None, f'http://127.0.0.1:{PORT}', f'http://localhost:{PORT}')
 
 
 @asynccontextmanager
@@ -41,7 +44,7 @@ app.mount('/static', StaticFiles(directory=ROOT / 'static'), name='static')
 
 @app.middleware('http')
 async def local_requests(request, call_next):
-    if request.method in ['POST', 'PUT', 'DELETE'] and request.headers.get('origin') not in (None, 'http://127.0.0.1:8765', 'http://localhost:8765'):
+    if request.method in ['POST', 'PUT', 'DELETE'] and request.headers.get('origin') not in ORIGINS:
         from fastapi.responses import JSONResponse
         return JSONResponse({'detail': '허용되지 않은 요청입니다.'}, status_code=403)
     return await call_next(request)
@@ -64,10 +67,8 @@ async def health():
 
 @app.post('/api/transcribe')
 async def upload(request: Request):
-    if request.headers.get('origin') not in (None, 'http://127.0.0.1:8765', 'http://localhost:8765'):
-        raise HTTPException(403, '허용되지 않은 요청입니다.')
     mime = request.headers.get('content-type', '').split(';')[0]
-    suffix = {'audio/webm': '.webm', 'audio/ogg': '.ogg', 'audio/mp4': '.mp4', 'audio/wav': '.wav'}.get(mime)
+    suffix = mock_api.AUDIO_TYPES.get(mime)
     if not suffix:
         raise HTTPException(415, '지원하지 않는 녹음 형식입니다.')
     parts, size = [], 0
@@ -93,4 +94,4 @@ async def upload(request: Request):
 
 if __name__ == '__main__':
     import uvicorn
-    uvicorn.run(app, host='127.0.0.1', port=8765)
+    uvicorn.run(app, host='127.0.0.1', port=PORT)

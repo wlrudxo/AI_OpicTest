@@ -5,7 +5,8 @@ import time
 from uuid import uuid4
 import requests
 
-BASE = 'http://127.0.0.1:8765/api'
+import os
+BASE = f"http://127.0.0.1:{os.getenv('OPIC_PORT') or '8765'}/api"
 ROOT = Path(__file__).resolve().parents[1]
 created = []
 
